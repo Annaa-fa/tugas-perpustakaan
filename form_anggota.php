@@ -14,7 +14,7 @@
 </head>
 <body>
     <h1>Form Anggota Perpustakaan</h1>
-
+    <a href="data.php">Lihat Daftar Anggota</a>
     <form method="POST" action="proses_anggota.php">
         <label for="no_anggota">Nomor Anggota : </label>
         <input type="text" id="no_anggota" name="no_anggota">
