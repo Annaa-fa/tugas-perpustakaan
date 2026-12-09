@@ -1,15 +1,37 @@
+<?php
+require_once "auth.php";
+$status = isset($_GET["status"]) ? $_GET["status"] : "";
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>Form Biodata Mahasiswa</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 40px; }
-        h1 { color: #1f3864; }
-        label { display: block; margin-top: 12px; font-weight: bold; }
-        label.pilihan { display: inline; font-weight: normal; margin-right: 16px; }
-        input[type="text"], select, textarea { width: 320px; padding: 6px; }
-        button { margin-top: 16px; padding: 8px 20px; }
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 40px; }
+        h1 { 
+            color: #1f3864; 
+        }
+        label { 
+            display: block; 
+            margin-top: 12px; 
+            font-weight: bold; 
+        }
+        label.pilihan { 
+            display: inline; 
+            font-weight: normal; 
+            margin-right: 16px; }
+        input[type="text"], select, textarea { 
+            width: 320px; 
+            padding: 6px; 
+        }
+        button { 
+            margin-top: 16px; 
+            padding: 8px 20px; 
+        }
     </style>
 </head>
 <body>
@@ -30,15 +52,16 @@
 
         <label for="jenis_anggota">Jenis Anggota : </label>
         <select id="jenis_anggota" name="jenis_anggota">
-        <option value="">-- Pilih Jenis Anggota --</option>
-        <option value="Mahasiswa">Mahasiswa</option>
-        <option value="Dosen">Dosen</option>
-        <option value="Tenaga Kependidikan">Tenaga Kependidikan</option>
+            <option value="">-- Pilih Jenis Anggota --</option>
+            <option value="Mahasiswa">Mahasiswa</option>
+            <option value="Dosen">Dosen</option>
+            <option value="Tenaga Kependidikan">Tenaga Kependidikan</option>
         </select>
 
         <label for="alamat">Alamat : </label>
         <textarea id="alamat" name="alamat" rows="4"></textarea>
 
+        <br>
         <button type="submit">Simpan</button>
     </form>
 
