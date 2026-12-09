@@ -1,9 +1,19 @@
 <?php
 require_once "koneksi.php";
+require_once "auth.php";
 
-$sql = "SELECT * FROM anggota";
+$status = isset($_GET["status"]) ? $_GET["status"] : "";
+
+$sql = "SELECT id, no_anggota, nama_lengkap, email, no_hp, jenis_anggota, alamat FROM anggota ORDER BY id DESC"; 
 $hasil = mysqli_query($koneksi, $sql);
-$jumlah = mysqli_num_rows($hasil);
+
+$pesan_db = "";
+$jumlah= 0;
+if ($hasil) {
+    $jumlah= mysqli_num_rows($hasil);
+}else {
+    $pesan_db = mysqli_error($koneksi);
+}
 ?>
 
 <!DOCTYPE html>
@@ -13,6 +23,15 @@ $jumlah = mysqli_num_rows($hasil);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Anggota Perpustakaan</title>
     <style>
+        .header {
+            background: #1f3864;
+            color: #ffffff;
+            border-bottom: 4px solid #162a4d;
+            margin-bottom: 20px;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+
         table {
             border-collapse: collapse;
             width: 100%;
@@ -28,7 +47,11 @@ $jumlah = mysqli_num_rows($hasil);
     </style>
 </head>
 <body>
-    <h1>Data Anggota Perpustakaan</h1>
+    <div class="header">
+        <h1>Halo, <?= htmlspecialchars($_SESSION['username']) ?></h1>
+    </div>
+
+    <h3>Data Anggota Perpustakaan</h3>
     <table>
         <tr>
             <th>No</th><th>Nomor Anggota</th><th>Nama Lengkap</th><th>Email</th><th>No hp</th><th>Jenis Anggota</th><th>Alamat</th><th>Aksi</th>
@@ -50,12 +73,19 @@ $jumlah = mysqli_num_rows($hasil);
                         <input type="hidden" name="id" value="<?=$baris['id']; ?>">
                         <button type="submit">Hapus</button>
                     </form>
-</td>
-</tr>
-<?php } ?>
-</table>
-<?php mysqli_free_result($hasil); ?>
-<br>
-<a href="form_anggota.php">Tambah Data</a>
+                </td>
+            </tr>
+        <?php } ?>
+    </table>
+    <?php mysqli_free_result($hasil); ?>
+    <br>
+    <form action="form_anggota.php" method="GET" style="display:inline;">
+        <button type="submit">Tambah Anggota</button>
+    </form>
+    <form action="logout.php" method="POST" style="display:inline;"
+        onsubmit="return confirm('Yakin ingin Keluar?');">
+        <button type="submit">Logout</button>
+    </form>
 </body>
 </html>
+<?php mysqli_close($koneksi); ?>
